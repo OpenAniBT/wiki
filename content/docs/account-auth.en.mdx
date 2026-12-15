@@ -1,6 +1,6 @@
 ---
 title: Account & Authentication
-description: Learn about AniBT account registration, email OTP sign-in, password recovery, and session lifecycle.
+description: Learn how to use passkeys, register with email, sign in with a provider and recover your AniBT account.
 ---
 
 AniBT provides modern email OTP and session authentication to support anime tracking and fansub workflows.
@@ -54,6 +54,27 @@ Existing accounts can still verify their original address and reset their passwo
   Verification code requests return a uniform response to prevent account enumeration. The response reports the request outcome; it does not confirm that an email was sent or delivered. An already registered email address will not receive another registration code. Sign in or reset your password instead.
 </Callout>
 
+## Passkeys
+
+<Steps>
+  <Step>
+    ### Add a passkey
+    Sign in with your password or Bangumi. Within five minutes, open [Profile](https://anibt.net/en/profile#settings) and choose **Add a passkey**. Follow the prompts to verify with a fingerprint, face, PIN or security key.
+  </Step>
+  <Step>
+    ### Sign in
+    On the [sign-in page](https://anibt.net/en/auth/sign-in), choose **Sign in with a passkey**. Select the account and approve the prompt. You can cancel and use your usual sign-in method.
+  </Step>
+  <Step>
+    ### Manage a device
+    The **Passkeys** section of your profile lists names and dates. Sign in again if asked before renaming a passkey. To delete one, confirm the action and verify with a registered passkey. The deleted passkey can no longer sign you in to AniBT.
+  </Step>
+</Steps>
+
+<Callout type="warn">
+  Keep another way to sign in. Email password recovery revokes all passkeys on this account. Add them again after signing in. Accounts created through Bangumi without a linked mailbox cannot use email recovery.
+</Callout>
+
 ## Sign-In Methods
 
 <Tabs items={['Email & Password', 'Third-Party Auth', 'Forgot Password']}>
@@ -65,7 +86,7 @@ Existing accounts can still verify their original address and reset their passwo
   </Tab>
 
   <Tab value="Third-Party Auth">
-    The sign-in page displays currently supported third-party providers (e.g., GitHub / OIDC).
+    The sign-in page lists available providers such as Bangumi.
 
     - Click the provider icon to authorize and sign in; the first sign-in creates an account.
     - A third-party sign-in reaches an existing account by email only when the provider has confirmed that address and the AniBT account's email is verified too. To use a third-party sign-in on an existing account, sign in first, then click "Link" under "Sign-in Methods" in your profile.
