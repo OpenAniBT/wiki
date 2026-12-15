@@ -102,7 +102,9 @@ description: "依端點辨識鑑權、回應包裝和錯誤正文。"
 
 ## 磁力連結轉種子
 
-向 `POST /api/magnet-to-torrent` 傳送 JSON，無需 API Key。先查站內公開釋出，未命中時嘗試從外部快取取得中繼資料。支援 v1、混合和純 v2。連結只提供識別碼時，需要快取中已有完整中繼資料才能產生種子。不會下載影片或建立新釋出。
+<Callout title="POST /api/magnet-to-torrent">
+  無須登入或 API Key。請傳送 JSON，請求本文只需一個 `magnet` 欄位。 先查站內公開釋出，未命中時嘗試從外部快取取得中繼資料。支援 v1、混合和純 v2。連結只提供識別碼時，需要快取中已有完整中繼資料才能產生種子。不會下載影片或建立新釋出。
+</Callout>
 
 [介面詳情](/zh-Hant/docs/open-api/magnet-to-torrent) · [呼叫範例](/zh-Hant/docs/open-api/examples)
 

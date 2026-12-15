@@ -102,7 +102,9 @@ description: "按端点识别鉴权、响应包装和错误正文。"
 
 ## 磁力链接转种子
 
-向 `POST /api/magnet-to-torrent` 发送 JSON，无需 API Key。先查站内公开发布，未命中时尝试从外部缓存取得元数据。支持 v1、混合和纯 v2。链接只提供标识时，需要缓存中已有完整元数据才能生成种子。不会下载视频或创建新发布。
+<Callout title="POST /api/magnet-to-torrent">
+  无需登录或 API Key。发送 JSON，请求体只需一个 `magnet` 字段。 先查站内公开发布，未命中时尝试从外部缓存取得元数据。支持 v1、混合和纯 v2。链接只提供标识时，需要缓存中已有完整元数据才能生成种子。不会下载视频或创建新发布。
+</Callout>
 
 [接口详情](/docs/open-api/magnet-to-torrent) · [调用示例](/docs/open-api/examples)
 

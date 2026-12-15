@@ -108,7 +108,9 @@ while True:
 
 ## 磁力連結轉種子
 
-向 `POST /api/magnet-to-torrent` 傳送 JSON，無需 API Key。先查站內公開釋出，未命中時嘗試從外部快取取得中繼資料。支援 v1、混合和純 v2。連結只提供識別碼時，需要快取中已有完整中繼資料才能產生種子。不會下載影片或建立新釋出。
+<Callout title="POST /api/magnet-to-torrent">
+  無須登入或 API Key。請傳送 JSON，請求本文只需一個 `magnet` 欄位。
+</Callout>
 
 [介面詳情](/zh-Hant/docs/open-api/magnet-to-torrent)
 
@@ -146,4 +148,4 @@ else:
     raise TimeoutError("Torrent metadata is still unavailable")
 ```
 
-收到 `202` 後依 `Retry-After` 等待，再傳送相同請求。`404` 表示目前沒有可用的中繼資料。請勿把 JSON 錯誤或等待提示儲存為種子。只讀取 `xt` 識別碼，不存取連結中附帶的位址。
+指令碼會依 `Retry-After` 指定的秒數等候後重試。收到 `404` 表示暫時沒有可用的中繼資料，指令碼會停止且不會寫入檔案。

@@ -108,7 +108,9 @@ while True:
 
 ## Convert a magnet link to a torrent
 
-Send JSON to `POST /api/magnet-to-torrent` without an API key. AniBT checks public releases first, then tries an external metadata cache. The endpoint accepts v1, hybrid and v2-only links. A hash alone cannot reconstruct a missing file list. This operation neither downloads the video nor publishes a release.
+<Callout title="POST /api/magnet-to-torrent">
+  Send a JSON body with one `magnet` field. No sign-in or API key is required.
+</Callout>
 
 [Endpoint](/en/docs/open-api/magnet-to-torrent)
 
@@ -146,4 +148,4 @@ else:
     raise TimeoutError("Torrent metadata is still unavailable")
 ```
 
-After `202`, wait for the number of seconds in `Retry-After` and repeat the same request. A `404` means no usable metadata was found. Never save a JSON response as a torrent. AniBT reads the `xt` identifiers and ignores addresses in the link.
+The script waits as directed by `Retry-After` before retrying. It stops on `404` without writing a file because no metadata is available.

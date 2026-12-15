@@ -102,7 +102,9 @@ Deletion returns `403 FORBIDDEN` and deletes nothing when the group's status is 
 
 ## Convert a magnet link to a torrent
 
-Send JSON to `POST /api/magnet-to-torrent` without an API key. AniBT checks public releases first, then tries an external metadata cache. The endpoint accepts v1, hybrid and v2-only links. A hash alone cannot reconstruct a missing file list. This operation neither downloads the video nor publishes a release.
+<Callout title="POST /api/magnet-to-torrent">
+  Send a JSON body with one `magnet` field. No sign-in or API key is required. AniBT checks public releases first, then tries an external metadata cache. The endpoint accepts v1, hybrid and v2-only links. A hash alone cannot reconstruct a missing file list. This operation neither downloads the video nor publishes a release.
+</Callout>
 
 [Endpoint](/en/docs/open-api/magnet-to-torrent) · [Code example](/en/docs/open-api/examples)
 

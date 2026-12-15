@@ -108,7 +108,9 @@ while True:
 
 ## 磁力链接转种子
 
-向 `POST /api/magnet-to-torrent` 发送 JSON，无需 API Key。先查站内公开发布，未命中时尝试从外部缓存取得元数据。支持 v1、混合和纯 v2。链接只提供标识时，需要缓存中已有完整元数据才能生成种子。不会下载视频或创建新发布。
+<Callout title="POST /api/magnet-to-torrent">
+  无需登录或 API Key。发送 JSON，请求体只需一个 `magnet` 字段。
+</Callout>
 
 [接口详情](/docs/open-api/magnet-to-torrent)
 
@@ -146,4 +148,4 @@ else:
     raise TimeoutError("Torrent metadata is still unavailable")
 ```
 
-收到 `202` 就按 `Retry-After` 等待，再提交相同请求。遇到 `404` 表示目前没有可用元数据。请勿把 JSON 错误或等待提示保存为种子。只读取 `xt` 标识，不访问链接中附带的地址。
+脚本会按 `Retry-After` 等待后重试。收到 `404` 表示暂时没有可用元数据，脚本会停止且不会写入文件。
