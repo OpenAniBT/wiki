@@ -105,3 +105,45 @@ while True:
     time.sleep(wait)
     receipt, wait = call("GET", f"/api/releases/{release_id}/deletion")
 ```
+
+## Convert a magnet link to a torrent
+
+Send JSON to `POST /api/magnet-to-torrent` without an API key. AniBT checks public releases first, then tries an external metadata cache. The endpoint accepts v1, hybrid and v2-only links. A hash alone cannot reconstruct a missing file list. This operation neither downloads the video nor publishes a release.
+
+[Endpoint](/en/docs/open-api/magnet-to-torrent)
+
+Replace the sample magnet link with yours. This Python 3 script makes at most 12 requests and saves only a binary torrent. Run it in an empty directory to avoid overwriting an existing file.
+
+```python title="magnet_to_torrent.py"
+import json
+from pathlib import Path
+import time
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+magnet = "magnet:?xt=urn:btih:2b839915c260b259d78a35d47533cfa8db6aa223"
+request = Request(
+    "https://anibt.net/api/magnet-to-torrent",
+    data=json.dumps({"magnet": magnet}).encode(),
+    headers={"Content-Type": "application/json"},
+)
+for attempt in range(12):
+    try:
+        with urlopen(request, timeout=30) as response:
+            if response.status == 200 and response.headers.get_content_type() == "application/x-bittorrent":
+                Path("download.torrent").write_bytes(response.read())
+                break
+            if response.status != 202:
+                raise RuntimeError(f"Unexpected response: HTTP {response.status}")
+            delay = int(response.headers.get("Retry-After", "5"))
+    except HTTPError as error:
+        if error.code not in (429, 503):
+            raise
+        delay = int(error.headers.get("Retry-After", "30"))
+    if attempt < 11:
+        time.sleep(max(delay, 1))
+else:
+    raise TimeoutError("Torrent metadata is still unavailable")
+```
+
+After `202`, wait for the number of seconds in `Retry-After` and repeat the same request. A `404` means no usable metadata was found. Never save a JSON response as a torrent. AniBT reads the `xt` identifiers and ignores addresses in the link.

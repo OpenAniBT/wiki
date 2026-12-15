@@ -361,6 +361,24 @@
         "src/lib/public-delivery/torznab/request.ts",
         "src/lib/public-delivery/torznab/representation.ts"
       ]
+    },
+    {
+      "operationId": "magnet-to-torrent",
+      "method": "post",
+      "path": "/api/magnet-to-torrent",
+      "reviewed": [
+        "request",
+        "authentication",
+        "success",
+        "errors",
+        "cache"
+      ],
+      "sources": [
+        "src/routes/api/magnet-to-torrent.ts",
+        "src/lib/magnet-to-torrent.server.ts",
+        "shared/media-storage/magnetConversion.ts",
+        "background-worker/src/processors/native/magnetResolve_impl/convert.ts"
+      ]
     }
   ],
   "relatedPages": [
@@ -423,6 +441,14 @@
       ],
       "observedAt": "2026-11-10T10:46:22.000Z",
       "note": "The anime-groups response gained data.seriesNumberMap and groups[].progressEpisodes; no existing field changed. Re-captured from production for an anime with a series-number map, whose /api/version reported this SHA. All other witnesses retain their original audited baseline."
+    },
+    {
+      "gitSha": "d05c5f34754d8a1ac7b6cdd026a16370f40a4012",
+      "fixtures": [
+        "magnet-pending"
+      ],
+      "observedAt": "2026-12-15T06:06:24Z",
+      "note": "Anonymous POST against an isolated production build with PostgreSQL and Valkey. No live release was created."
     }
   ]
 }

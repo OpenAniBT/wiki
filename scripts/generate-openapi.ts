@@ -207,6 +207,16 @@ const localeTitles: Record<
         'GET /api/releases/{releaseId}/sync-status —— 查詢普通 release 在六個外站的同步狀態。',
     },
   },
+  'magnet-to-torrent': {
+    en: {
+      title: 'Convert a magnet link to a torrent',
+      description: 'POST /api/magnet-to-torrent — get a verified .torrent without signing in. On HTTP 202, wait and repeat the same request.',
+    },
+    'zh-Hant': {
+      title: '磁力連結轉種子',
+      description: 'POST /api/magnet-to-torrent —— 免登入取得已驗證的 .torrent。收到 202 時，請稍後重送相同請求。',
+    },
+  },
   torrent: {
     en: {
       title: 'Download anime torrent',

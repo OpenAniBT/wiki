@@ -25,6 +25,7 @@
     "releases-delete",
     "releases-deletion",
     "releases-sync-status",
+    "magnet-to-torrent",
     "torrent",
     "other-torrent",
     "---接入---",

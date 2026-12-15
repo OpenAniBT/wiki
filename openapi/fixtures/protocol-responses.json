@@ -115,5 +115,22 @@
       "requestPath": "/torznab/api"
     },
     "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<error code=\"200\" description=\"Missing parameter\" />\n"
+  },
+  {
+    "name": "magnet-pending",
+    "path": "/api/magnet-to-torrent",
+    "method": "post",
+    "contentType": "application/json",
+    "source": {
+      "kind": "isolated-http-handler",
+      "gitSha": "d05c5f34754d8a1ac7b6cdd026a16370f40a4012"
+    },
+    "request": {
+      "magnet": "magnet:?xt=urn:btih:0000000000000000000000000000000000000001"
+    },
+    "status": 202,
+    "body": {
+      "status": "pending"
+    }
   }
 ]

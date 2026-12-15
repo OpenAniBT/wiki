@@ -105,3 +105,45 @@ while True:
     time.sleep(wait)
     receipt, wait = call("GET", f"/api/releases/{release_id}/deletion")
 ```
+
+## 磁力链接转种子
+
+向 `POST /api/magnet-to-torrent` 发送 JSON，无需 API Key。先查站内公开发布，未命中时尝试从外部缓存取得元数据。支持 v1、混合和纯 v2。链接只提供标识时，需要缓存中已有完整元数据才能生成种子。不会下载视频或创建新发布。
+
+[接口详情](/docs/open-api/magnet-to-torrent)
+
+把示例中的链接替换成自己的磁力链接。下面的 Python 3 脚本最多提交 12 次，只有收到二进制种子时才保存文件。请在空目录运行，以免覆盖同名文件。
+
+```python title="magnet_to_torrent.py"
+import json
+from pathlib import Path
+import time
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+magnet = "magnet:?xt=urn:btih:2b839915c260b259d78a35d47533cfa8db6aa223"
+request = Request(
+    "https://anibt.net/api/magnet-to-torrent",
+    data=json.dumps({"magnet": magnet}).encode(),
+    headers={"Content-Type": "application/json"},
+)
+for attempt in range(12):
+    try:
+        with urlopen(request, timeout=30) as response:
+            if response.status == 200 and response.headers.get_content_type() == "application/x-bittorrent":
+                Path("download.torrent").write_bytes(response.read())
+                break
+            if response.status != 202:
+                raise RuntimeError(f"Unexpected response: HTTP {response.status}")
+            delay = int(response.headers.get("Retry-After", "5"))
+    except HTTPError as error:
+        if error.code not in (429, 503):
+            raise
+        delay = int(error.headers.get("Retry-After", "30"))
+    if attempt < 11:
+        time.sleep(max(delay, 1))
+else:
+    raise TimeoutError("Torrent metadata is still unavailable")
+```
+
+收到 `202` 就按 `Retry-After` 等待，再提交相同请求。遇到 `404` 表示目前没有可用元数据。请勿把 JSON 错误或等待提示保存为种子。只读取 `xt` 标识，不访问链接中附带的地址。

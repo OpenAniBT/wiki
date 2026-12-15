@@ -99,3 +99,11 @@ description: "依端點辨識鑑權、回應包裝和錯誤正文。"
 `DELETE /api/releases/{releaseId}` 在資源不存在、屬於其他字幕組，或普通成員的 Key 刪除同組其他成員釋出的資源時，回傳 `404 NOT_FOUND`，`error.message` 為 `Release not found`；這幾種情況的回應完全相同。普通成員的 Key 只能刪除自己釋出的資源，owner/admin 的 Key 可以刪除本組所有資源。
 
 字幕組狀態不是「活躍」（為「不活躍」或「已停用」），或 Key 在請求處理期間被撤銷時，刪除會回傳 `403 FORBIDDEN`，資源不會被刪除。成員離開或被移出字幕組後，他在該組的 Key 已撤銷，刪除請求回傳 `401`。
+
+## 磁力連結轉種子
+
+向 `POST /api/magnet-to-torrent` 傳送 JSON，無需 API Key。先查站內公開釋出，未命中時嘗試從外部快取取得中繼資料。支援 v1、混合和純 v2。連結只提供識別碼時，需要快取中已有完整中繼資料才能產生種子。不會下載影片或建立新釋出。
+
+[介面詳情](/zh-Hant/docs/open-api/magnet-to-torrent) · [呼叫範例](/zh-Hant/docs/open-api/examples)
+
+收到 `202` 後依 `Retry-After` 等待，再傳送相同請求。`404` 表示目前沒有可用的中繼資料。請勿把 JSON 錯誤或等待提示儲存為種子。只讀取 `xt` 識別碼，不存取連結中附帶的位址。

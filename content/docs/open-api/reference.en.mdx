@@ -99,3 +99,11 @@ For `429 RATE_LIMIT_EXCEEDED`, wait for the number of seconds in `Retry-After`. 
 `DELETE /api/releases/{releaseId}` returns `404 NOT_FOUND` with `error.message` set to `Release not found` when the release does not exist, belongs to another group, or was published by another member of the same group and the key belongs to a plain member. These cases return exactly the same response. A plain member's key can delete only that member's own releases; an owner's or admin's key can delete any release of the group.
 
 Deletion returns `403 FORBIDDEN` and deletes nothing when the group's status is not Active (it is Inactive or Suspended), or when the key is revoked while the request is running. Once a member has left or been removed from the group, their keys of that group are revoked and a deletion returns `401`.
+
+## Convert a magnet link to a torrent
+
+Send JSON to `POST /api/magnet-to-torrent` without an API key. AniBT checks public releases first, then tries an external metadata cache. The endpoint accepts v1, hybrid and v2-only links. A hash alone cannot reconstruct a missing file list. This operation neither downloads the video nor publishes a release.
+
+[Endpoint](/en/docs/open-api/magnet-to-torrent) · [Code example](/en/docs/open-api/examples)
+
+After `202`, wait for the number of seconds in `Retry-After` and repeat the same request. A `404` means no usable metadata was found. Never save a JSON response as a torrent. AniBT reads the `xt` identifiers and ignores addresses in the link.

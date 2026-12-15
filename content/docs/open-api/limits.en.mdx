@@ -10,6 +10,7 @@ These are application defaults; deployment settings and edge rules may impose di
 </Callout>
 
 <TypeTable type={{
+  "/api/magnet-to-torrent": { type: "POST", description: "30 requests per minute per IP, 600 per minute across the service, including polls. Maximum sizes are 16 KiB for JSON, 8 KiB for the URI and 4 MiB for external conversions. At most 3 external lookups run at once and 12 new ones start per minute. Respect Retry-After on 429 and 503." },
   "Public RSS": {
     "type": "120 / 60 seconds / IP",
     "description": "Anime, group, magnet and other-category feeds: limit defaults to 100, maximum 100; no pagination cursor."

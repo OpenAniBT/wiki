@@ -10,6 +10,7 @@ description: "各端點的預設限額、參數範圍與退避方式。"
 </Callout>
 
 <TypeTable type={{
+  "/api/magnet-to-torrent": { type: "POST", description: "每個 IP 每分鐘 30 次，全站每分鐘 600 次。輪詢也計入。JSON 最多 16 KiB，連結最多 8 KiB，外部轉換最多 4 MiB。全站最多同時處理 3 個外部查詢，每分鐘最多新增 12 個。收到 429 或 503 時依 Retry-After 等待。" },
   "公開 RSS": {
     "type": "120 次 / 60 秒 / IP",
     "description": "番劇、字幕組、磁力、其他類 RSS；limit 預設 100，上限 100，沒有分頁游標。"
