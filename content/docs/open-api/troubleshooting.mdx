@@ -32,7 +32,7 @@ description: "按响应类型、状态码和字段定位问题。"
   },
   "422 / VALIDATION_ERROR": {
     "type": "字段",
-    "description": "番剧 JSON 的 anime 和 bgmId 不是兼容字段；使用 animeIdType 与 animeId。其他字段按端点 Schema 校验。发布时 Idempotency-Key 超过 256 字符、episode 与 episodeKey 不一致、磁力链接没有合法的 v1 infohash（xt=urn:btih 后接 40 位十六进制或 32 位 base32）、torrentStorageId 不属于本组，或字段超过长度上限，也返回此码；error.message 说明原因，原样重试不会成功。"
+    "description": "番剧 JSON 的 anime 和 bgmId 不是兼容字段；使用 animeIdType 与 animeId。其他字段按端点 Schema 校验。发布时 Idempotency-Key 超过 256 字符、episode 与 episodeKey 不一致、磁力链接缺少有效的 btih 或 SHA-256 btmh、torrentStorageId 不属于本组，或字段超过长度上限，也返回此码；error.message 说明原因，原样重试不会成功。"
   },
   "番剧搜索返回 422 / VALIDATION_ERROR": {
     "type": "cursor",

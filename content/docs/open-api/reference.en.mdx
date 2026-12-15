@@ -69,13 +69,15 @@ Publishing returns `403 FORBIDDEN` when the group's status is not Active (it is 
 
 When a member leaves or is removed from the group, their API keys of that group are revoked at the same time, and later requests with those keys return `401`. The keys stay revoked even if the member joins the group again; create a new key. Changing a member's role does not affect their keys.
 
-A magnet link in the request must carry a v1 infohash: `xt=urn:btih:` followed by 40 hexadecimal or 32 base32 characters. The `xt` key is case-insensitive, so `XT=urn:btih:…` is accepted too, and a hybrid magnet that also carries `urn:btmh` is accepted even when `urn:btmh` comes before `urn:btih`.
+A magnet can use `xt=urn:btih:` followed by 40 hexadecimal or 32 base32 characters, or `xt=urn:btmh:1220` followed by 64 SHA-256 hexadecimal characters. The `xt` key is case-insensitive. Hybrid torrents use `btih` regardless of parameter order.
+
+You can publish and download v2-only torrents on AniBT. External sync is skipped because the destination sites have yet to confirm support. Sync settings still apply to v1 and hybrid torrents. If a successful publish response includes `"externalSyncSkipReason": "torrent_v2_unverified"`, there is no need to publish again.
 
 These requests return `422 VALIDATION_ERROR`, and `error.message` names the rule they break:
 
 - an empty episode key;
 - `episode` and `episodeKey` that disagree;
-- a magnet link with no `xt=urn:btih`, or whose btih is not a valid v1 infohash, or a torrent whose magnet link carries no infohash;
+- a magnet with no valid `btih` or SHA-256 `btmh`,
 - a request with no torrent that also lacks a file size above 0 or an infohash;
 - a `torrentStorageId` that does not exist or belongs to another group;
 - a field over its length limit, with the fields listed in `error.details.fieldErrors`.

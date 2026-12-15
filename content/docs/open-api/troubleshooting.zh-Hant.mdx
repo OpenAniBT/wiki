@@ -32,7 +32,7 @@ description: "依回應類型、狀態碼與欄位定位問題。"
   },
   "422 / VALIDATION_ERROR": {
     "type": "欄位",
-    "description": "番劇 JSON 的 anime 與 bgmId 不是相容欄位；使用 animeIdType 與 animeId。釋出時 Idempotency-Key 超過 256 字元、episode 與 episodeKey 不一致、磁力連結沒有合法的 v1 infohash（xt=urn:btih 後接 40 位十六進位或 32 位 base32）、torrentStorageId 不屬於本組，或欄位超過長度上限，也回傳此碼；error.message 說明原因，原樣重試不會成功。"
+    "description": "番劇 JSON 的 anime 與 bgmId 不是相容欄位；使用 animeIdType 與 animeId。釋出時 Idempotency-Key 超過 256 字元、episode 與 episodeKey 不一致、磁力連結缺少有效的 btih 或 SHA-256 btmh、torrentStorageId 不屬於本組，或欄位超過長度上限，也回傳此碼；error.message 說明原因，原樣重試不會成功。"
   },
   "番劇搜尋回傳 422 / VALIDATION_ERROR": {
     "type": "cursor",

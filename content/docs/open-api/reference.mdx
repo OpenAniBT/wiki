@@ -69,13 +69,15 @@ description: "按端点识别鉴权、响应包装和错误正文。"
 
 成员离开或被移出字幕组时，他在该组的 API Key 同时撤销，之后使用这些 Key 的请求返回 `401`；即使再次加入字幕组，这些 Key 也不会恢复，需要新建。修改成员角色不影响 Key。
 
-请求里的磁力链接须含 v1 infohash：`xt=urn:btih:` 后接 40 位十六进制或 32 位 base32。`xt` 键不区分大小写，`XT=urn:btih:…` 同样接受；同时带 `urn:btmh` 的混合磁链，`urn:btmh` 写在 `urn:btih` 前面也接受。
+磁力链接支持 `xt=urn:btih:`（40 位十六进制或 32 位 base32）和 `xt=urn:btmh:1220`（后接 64 位十六进制 SHA-256）。`xt` 不区分大小写。混合种子优先使用 `btih`，参数顺序不限。
+
+纯 v2 种子可以在 AniBT 发布和下载。外站尚未确认支持纯 v2，已跳过同步。v1 和混合种子仍按原设置同步。 正式发布成功后，如果响应包含 `"externalSyncSkipReason": "torrent_v2_unverified"`，无需重试发布。
 
 以下请求返回 `422 VALIDATION_ERROR`，`error.message` 说明违反的规则：
 
 - 集数键为空；
 - `episode` 与 `episodeKey` 不一致；
-- 磁力链接没有 `xt=urn:btih`，或其中不是有效的 v1 infohash，或种子的磁力链接里没有 infohash；
+- 磁力链接没有有效的 `btih` 或 SHA-256 `btmh`；
 - 没有种子，又缺少大于 0 的文件大小或 infohash；
 - `torrentStorageId` 不存在或不属于本组；
 - 字段超过长度上限，`error.details.fieldErrors` 列出超限的字段。

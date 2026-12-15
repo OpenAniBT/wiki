@@ -23,7 +23,9 @@ Once a release is accepted on AniBT, asynchronous tasks are queued for each enab
     ### Automated Dispatch on Release
     When submitting anime or other releases, AniBT automatically schedules uploads to all enabled external sites. Each upload is processed independently in background queues; temporary connection dips on one site do not affect others.
 
-    For a release published with only a magnet link and no torrent file, AniBT fetches the torrent through the magnet link before sending it to external sites. The torrent sent to external sites is the same one viewers download from AniBT: it keeps only the file information of the torrent, its trackers are the AniBT tracker plus AniBT's default tracker list, and it carries no trackers, web seeds or comment added by third-party torrent caches. The infohash does not change.
+    You can publish and download v2-only torrents on AniBT. External sync is skipped because the destination sites have yet to confirm support. Sync settings still apply to v1 and hybrid torrents. Upload the original torrent file to offer a torrent download on AniBT. A v2-only magnet alone cannot provide that file.
+
+    For a release published with a btih magnet and no torrent file, AniBT fetches the torrent through the magnet link before sending it to external sites. The torrent sent to external sites is the same one viewers download from AniBT: it keeps only the file information of the torrent, its trackers are the AniBT tracker plus AniBT's default tracker list, and it carries no trackers, web seeds or comment added by third-party torrent caches. The infohash does not change.
   </Step>
 
   <Step>

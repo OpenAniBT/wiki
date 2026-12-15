@@ -32,7 +32,7 @@ Check the URL, HTTP method, Content-Type, and response body first.
   },
   "422 / VALIDATION_ERROR": {
     "type": "Fields",
-    "description": "anime and bgmId are not accepted aliases in anime publish JSON. Use animeIdType and animeId. Publishing also returns this code for an Idempotency-Key longer than 256 characters, episode and episodeKey that disagree, a magnet link without a valid v1 infohash (xt=urn:btih followed by 40 hexadecimal or 32 base32 characters), a torrentStorageId that is not this group's, or a field over its length limit. error.message names the cause; retrying unchanged won't succeed."
+    "description": "anime and bgmId are not accepted aliases in anime publish JSON. Use animeIdType and animeId. Publishing also returns this code for an Idempotency-Key longer than 256 characters, episode and episodeKey that disagree, a magnet link without a valid btih or SHA-256 btmh, a torrentStorageId that is not this group's, or a field over its length limit. error.message names the cause; retrying unchanged won't succeed."
   },
   "Anime search returns 422 / VALIDATION_ERROR": {
     "type": "cursor",

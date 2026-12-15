@@ -69,13 +69,15 @@ description: "依端點辨識鑑權、回應包裝和錯誤正文。"
 
 成員離開或被移出字幕組時，他在該組的 API Key 同時撤銷，之後使用這些 Key 的請求回傳 `401`；即使再次加入字幕組，這些 Key 也不會恢復，需要新建。變更成員角色不影響 Key。
 
-請求裡的磁力連結須包含 v1 infohash：`xt=urn:btih:` 後接 40 位十六進位或 32 位 base32。`xt` 鍵不區分大小寫，`XT=urn:btih:…` 同樣接受；同時帶 `urn:btmh` 的混合磁力連結，`urn:btmh` 寫在 `urn:btih` 前面也接受。
+磁力連結支援 `xt=urn:btih:`（40 位十六進位或 32 位 base32）及 `xt=urn:btmh:1220`（後接 64 位十六進位 SHA-256）。`xt` 不分大小寫。混合種子優先使用 `btih`，參數順序不限。
+
+純 v2 種子可以在 AniBT 釋出與下載。外站尚未確認支援純 v2，已略過同步。v1 和混合種子仍依原設定同步。 正式釋出成功後，若回應包含 `"externalSyncSkipReason": "torrent_v2_unverified"`，無需重試釋出。
 
 以下請求回傳 `422 VALIDATION_ERROR`，`error.message` 說明違反的規則：
 
 - 集數鍵為空；
 - `episode` 與 `episodeKey` 不一致；
-- 磁力連結沒有 `xt=urn:btih`，或其中不是有效的 v1 infohash，或種子的磁力連結裡沒有 infohash；
+- 磁力連結沒有有效的 `btih` 或 SHA-256 `btmh`；
 - 沒有種子，又缺少大於 0 的檔案大小或 infohash；
 - `torrentStorageId` 不存在或不屬於本組；
 - 欄位超過長度上限，`error.details.fieldErrors` 列出超限的欄位。

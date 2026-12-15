@@ -1756,7 +1756,7 @@ paths:
 
         一个已存储的种子只能用于一条资源。torrentStorageId 指向的种子已被另一条番剧资源、其他类资源或他人未过期的预览使用时，发布和预览都返回 409 CONFLICT，error.reason 为 TORRENT_IN_USE，error.message 为 torrent is already used by another release，不写入任何内容；请改用 multipart 上传种子文件。同一发布者重发内容相同的番剧资源时仍返回已有资源；自己预览过的种子可以直接正式发布。
 
-        请求里的磁力链接须含 v1 infohash，即 xt=urn:btih 后接 40 位十六进制或 32 位 base32。xt 键不区分大小写，XT=urn:btih:… 同样接受；同时带 urn:btmh 的混合磁链，urn:btmh 写在 urn:btih 前面也接受。没有 xt=urn:btih 或其中不是合法的 v1 infohash 时返回 422 VALIDATION_ERROR。
+        请求里的磁力链接须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih。纯 v2 种子可在站内发布，外站尚未确认支持，响应会返回 externalSyncSkipReason。
 
         成功发布返回 { ok: true, result: { releaseId, revision, torrentObjectId? } }。发布回执不包含 groupId、groupName、groupSlug、animeId 或 fileSize；发布前用 GET 同一路径核验身份。
 
@@ -1866,7 +1866,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
         "422":
-          description: 字段、种子或发布规则校验失败；包括 bgm animeId 不是 ID、外部 ID 对应多部公开番剧。以下情况返回 VALIDATION_ERROR：集数键为空（error.message 为 episode key is required）；种子的磁力链接里没有 infohash（release torrent requires a magnet link for its info hash）；没有种子，又缺少大于 0 的文件大小或 infohash（durable release requires content evidence）；episode 与 episodeKey 不一致（episode key mismatch、episode range mismatch、custom episode key requires zero ordinal）；磁力链接没有 xt=urn:btih，或其中不是 40 位十六进制或 32 位 base32 的 v1 infohash（磁力链接缺少 xt=urn:btih，或其中不是合法的 v1 infohash…）；torrentStorageId 不存在或不属于本组（torrent ownership mismatch）；字段超过长度上限（Invalid release input，error.details.fieldErrors 列出字段）；Idempotency-Key 超过 256 字符（error.details 含 header 与 maxLength）。
+          description: 字段、种子或发布规则校验失败；包括 bgm animeId 不是 ID、外部 ID 对应多部公开番剧。以下情况返回 VALIDATION_ERROR：集数键为空（error.message 为 episode key is required）；种子的磁力链接里没有 infohash（release torrent requires a magnet link for its info hash）；没有种子，又缺少大于 0 的文件大小或 infohash（durable release requires content evidence）；episode 与 episodeKey 不一致（episode key mismatch、episode range mismatch、custom episode key requires zero ordinal）；磁力链接缺少有效的 btih 或 SHA-256 btmh；torrentStorageId 不存在或不属于本组（torrent ownership mismatch）；字段超过长度上限（Invalid release input，error.details.fieldErrors 列出字段）；Idempotency-Key 超过 256 字符（error.details 含 header 与 maxLength）。
           content:
             application/json:
               schema:
@@ -1942,7 +1942,7 @@ paths:
 
         一个已存储的种子只能用于一条资源。torrentStorageId 指向的种子已被番剧资源、另一条其他类资源或他人未过期的预览使用时，返回 409 CONFLICT，error.reason 为 TORRENT_IN_USE，error.message 为 torrent is already used by another release，不写入任何内容；请改用 multipart 上传种子文件。
 
-        提供磁力链接（magnetLink、magnet 或 magnetBase64）时，须含 v1 infohash，即 xt=urn:btih 后接 40 位十六进制或 32 位 base32。xt 键不区分大小写，XT=urn:btih:… 同样接受；同时带 urn:btmh 的混合磁链，urn:btmh 写在 urn:btih 前面也接受。没有 xt=urn:btih 或其中不是合法的 v1 infohash 时返回 422 VALIDATION_ERROR。
+        提供磁力链接（magnetLink、magnet 或 magnetBase64）时，须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih。纯 v2 种子可在站内发布，外站尚未确认支持，响应会返回 externalSyncSkipReason。
 
         成功发布返回 { ok: true, result: { releaseId, revision, torrentObjectId? } }。发布回执不包含 groupId、groupName、groupSlug、animeId 或 fileSize；发布前用 GET 同一路径核验身份。
 
@@ -2031,7 +2031,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
         "422":
-          description: 字段、种子或发布规则校验失败，返回 VALIDATION_ERROR，error.message 说明原因。包括：磁力链接没有 xt=urn:btih，或其中不是 40 位十六进制或 32 位 base32 的 v1 infohash（磁力链接缺少 xt=urn:btih，或其中不是合法的 v1 infohash…）；torrentStorageId 不存在或不属于本组（torrent ownership mismatch）；字段超过长度上限（Invalid release input，error.details.fieldErrors 列出字段）；Idempotency-Key 超过 256 字符（error.details 含 header 与 maxLength）。
+          description: 字段、种子或发布规则校验失败，返回 VALIDATION_ERROR，error.message 说明原因。包括：磁力链接缺少有效的 btih 或 SHA-256 btmh；torrentStorageId 不存在或不属于本组（torrent ownership mismatch）；字段超过长度上限（Invalid release input，error.details.fieldErrors 列出字段）；Idempotency-Key 超过 256 字符（error.details 含 header 与 maxLength）。
           content:
             application/json:
               schema:
@@ -3255,8 +3255,8 @@ components:
           maxLength: 1000
         infoHashHex:
           type: string
-          pattern: ^[0-9a-f]{40}$
-          description: 40 位十六进制 v1 infohash；提供后返回与该种子绑定的匹配令牌。
+          pattern: ^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$
+          description: v1 或混合种子填 40 位 SHA-1，纯 v2 种子填 64 位 SHA-256。使用十六进制。提供后返回与该种子绑定的匹配令牌。
         publishedAt:
           type: integer
           minimum: 0
@@ -3557,7 +3557,7 @@ components:
         magnetBase64:
           type: string
           minLength: 1
-          description: 省略时从上传种子提取。传入时须含 v1 infohash（xt=urn:btih 后接 40 位十六进制或 32 位 base32，xt 键不区分大小写，可与 urn:btmh 同用且不论先后）；不合法时返回 422 VALIDATION_ERROR。
+          description: 省略时从上传种子提取。传入时须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih；不合法时返回 422 VALIDATION_ERROR。
         notes:
           type: string
           maxLength: 50000
@@ -3662,7 +3662,7 @@ components:
         magnetBase64:
           type: string
           minLength: 1
-          description: "原始 magnet: 链接或其 UTF-8 Base64；须含 v1 infohash（xt=urn:btih 后接 40 位十六进制或 32 位 base32，xt 键不区分大小写，可与 urn:btmh 同用且不论先后），并与存储种子的 infohash 一致。不合法时返回 422 VALIDATION_ERROR。"
+          description: "原始 magnet: 链接或其 UTF-8 Base64；须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih，并与存储种子的 infohash 一致。不合法时返回 422 VALIDATION_ERROR。"
         notes:
           type: string
           maxLength: 50000
@@ -3806,7 +3806,7 @@ components:
         magnetLink:
           type: string
           maxLength: 8192
-          description: 可选。须含 v1 infohash（xt=urn:btih 后接 40 位十六进制或 32 位 base32，xt 键不区分大小写，可与 urn:btmh 同用且不论先后）；不合法时返回 422 VALIDATION_ERROR。
+          description: 可选。须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih；不合法时返回 422 VALIDATION_ERROR。
         magnetBase64:
           type: string
           minLength: 1
@@ -3887,7 +3887,7 @@ components:
         magnetLink:
           type: string
           maxLength: 8192
-          description: 可选。须含 v1 infohash（xt=urn:btih 后接 40 位十六进制或 32 位 base32，xt 键不区分大小写，可与 urn:btmh 同用且不论先后）；不合法时返回 422 VALIDATION_ERROR。
+          description: 可选。须含 xt=urn:btih（40 位十六进制或 32 位 base32）或 xt=urn:btmh:1220（64 位十六进制 SHA-256）。xt 键不区分大小写，混合种子优先使用 btih；不合法时返回 422 VALIDATION_ERROR。
         magnetBase64:
           type: string
           minLength: 1
@@ -4610,6 +4610,11 @@ components:
           type: boolean
           enum:
             - true
+        externalSyncSkipReason:
+          type: string
+          enum:
+            - torrent_v2_unverified
+          description: 站内发布成功，但外站尚未确认支持纯 v2 种子，已跳过同步。无需重试发布。
         result:
           type: object
           required:
