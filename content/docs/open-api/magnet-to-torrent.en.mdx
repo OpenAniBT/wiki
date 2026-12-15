@@ -1,6 +1,6 @@
 ---
 title: "Convert a magnet link to a torrent"
-description: "POST /api/magnet-to-torrent — get a verified .torrent without signing in. On HTTP 202, wait and repeat the same request."
+description: "POST /api/magnet-to-torrent accepts v1, hybrid and pure v2 magnets without a login or API key. On 202, wait the number of seconds in Retry-After and repeat the same request. Save only a 200 response as a .torrent file."
 full: true
 _openapi:
   preload:

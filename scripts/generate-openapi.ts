@@ -210,11 +210,11 @@ const localeTitles: Record<
   'magnet-to-torrent': {
     en: {
       title: 'Convert a magnet link to a torrent',
-      description: 'POST /api/magnet-to-torrent — get a verified .torrent without signing in. On HTTP 202, wait and repeat the same request.',
+      description: 'POST /api/magnet-to-torrent accepts v1, hybrid and pure v2 magnets without a login or API key. On 202, wait the number of seconds in Retry-After and repeat the same request. Save only a 200 response as a .torrent file.',
     },
     'zh-Hant': {
       title: '磁力連結轉種子',
-      description: 'POST /api/magnet-to-torrent —— 免登入取得已驗證的 .torrent。收到 202 時，請稍後重送相同請求。',
+      description: 'POST /api/magnet-to-torrent 支援 v1、混合及純 v2 磁力連結，無須登入或 API Key。收到 202 時，請依 Retry-After 指定的秒數等候，再送出相同請求。僅將 200 回應儲存為 .torrent。',
     },
   },
   torrent: {

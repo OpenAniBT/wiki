@@ -1,6 +1,7 @@
 ---
 title: 磁力链接转种子
-description: 匿名提交一个磁力链接，取得已验证的 .torrent 文件。无需 API Key 或登录。
+description: 无需登录或 API Key，支持 v1、混合和纯 v2 磁力链接。收到 202 时，按 Retry-After
+  指定的秒数等待，再提交相同请求。只将 200 响应保存为 .torrent。
 full: true
 _openapi:
   preload:
@@ -11,12 +12,16 @@ _openapi:
   structuredData:
     headings: []
     contents:
-      - content: |
-          匿名提交一个磁力链接，取得已验证的 .torrent 文件。无需 API Key 或登录。
+      - content: >
+          无需登录或 API Key，支持 v1、混合和纯 v2 磁力链接。收到 202 时，按 Retry-After
+          指定的秒数等待，再提交相同请求。只将 200 响应保存为 .torrent。
+
           先查站内公开资源，未命中时尝试从元数据缓存获取。只使用 xt 标识，不访问提交的 Tracker 或其他地址。
+
           支持 btih 十六进制和 Base32、btmh:1220 后的完整 SHA-256。混合链接的两个标识必须同时匹配。
+
           仅有哈希无法恢复文件清单；元数据源未收录时无法转换。不会创建发布或下载资源本体。
-          收到 202 后按 Retry-After 等待，再提交相同的 POST。只将 200 响应保存为 .torrent。
+
           不接受查询参数。JSON 最多 16 KiB，链接最多 8 KiB。外部转换最多 4 MiB。
 ---
 

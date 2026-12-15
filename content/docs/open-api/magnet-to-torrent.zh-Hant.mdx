@@ -1,6 +1,6 @@
 ---
 title: "磁力連結轉種子"
-description: "POST /api/magnet-to-torrent —— 免登入取得已驗證的 .torrent。收到 202 時，請稍後重送相同請求。"
+description: "POST /api/magnet-to-torrent 支援 v1、混合及純 v2 磁力連結，無須登入或 API Key。收到 202 時，請依 Retry-After 指定的秒數等候，再送出相同請求。僅將 200 回應儲存為 .torrent。"
 full: true
 _openapi:
   preload:
