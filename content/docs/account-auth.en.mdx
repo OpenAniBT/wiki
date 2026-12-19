@@ -54,6 +54,63 @@ Existing accounts can still verify their original address and reset their passwo
   Verification code requests return a uniform response to prevent account enumeration. The response reports the request outcome; it does not confirm that an email was sent or delivered. An already registered email address will not receive another registration code. Sign in or reset your password instead.
 </Callout>
 
+## Changing your email and handling duplicate accounts
+
+<Callout type="warn">
+  Already have an email account? Sign in with email first, then link Bangumi under **Sign-in Methods** in your [profile](https://anibt.net/en/profile#settings). Signing in with an unlinked Bangumi account creates another account.
+</Callout>
+
+<Tabs items={['Change email', 'Add email to a Bangumi account', 'Move Bangumi from an empty account']}>
+  <Tab value="Change email">
+    <Steps>
+      <Step>
+        ### Enter a new email
+        Sign in to your original account. In your [profile](https://anibt.net/en/profile#settings), select **Change email**. Enter an unused address on a supported registration domain. Do not register it first.
+      </Step>
+      <Step>
+        ### Verify both addresses
+        Enter the code sent to your current address, then the code for the new address. Use the same browser throughout. If your old mailbox is unavailable, you cannot skip verification. [Contact support](/en/docs/contact).
+      </Step>
+      <Step>
+        ### Sign in again
+        All devices are signed out. Use your new email and existing password or a linked sign-in method. Your subscriptions and personal RSS URL stay the same.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Add email to a Bangumi account">
+    <Steps>
+      <Step>
+        ### Sign in with Bangumi
+        Open your [profile](https://anibt.net/en/profile#settings) and select **Link email**. Complete the process within 5 minutes of signing in. If time runs out, sign in with Bangumi again.
+      </Step>
+      <Step>
+        ### Verify your email and set a password
+        Enter an unused email on a supported domain, enter the code and set a password. All devices must sign in again. Both email and Bangumi now open your existing account.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab value="Move Bangumi from an empty account">
+    You can only move sign-in from an empty Bangumi account. Other credentials, subscriptions, RSS keys, sync history, releases, fansub group membership and connected apps can prevent a move. Data from the two accounts is never combined.
+
+    <Steps>
+      <Step>
+        ### Start from the account to remove
+        Sign in with Bangumi. Within 5 minutes, open your [profile](https://anibt.net/en/profile#settings), select **Link email**, then **Already have an email account? Move Bangumi**.
+      </Step>
+      <Step>
+        ### Verify the account to keep
+        Enter its email. Only an account with a verified email, a password and no Bangumi link or previous sync connection receives a transfer code. Never share this code.
+      </Step>
+      <Step>
+        ### Check the email and confirm
+        Submit the code and check the destination. **Move and remove empty account** permanently deletes the current empty AniBT account, including its name and avatar. Use email or Bangumi to sign in to the account you kept. Your account and collections on Bangumi are unaffected.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Codes expire after 10 minutes or 5 incorrect attempts. If you start over and request another code, use the latest one. If the transfer fails, keep both accounts and [contact support](/en/docs/contact). Do not send passwords or verification codes.
+
 ## Passkeys
 
 <Steps>
